@@ -1,121 +1,152 @@
 # FITMATE
 
-**New city. New people. Same game.**
+<p align="center">
+  <strong>New city. New people. Same game.</strong>
+  <br />
+  Find your people. Make a plan. Get moving.
+  <br /><br />
+  <a href="https://fitmate-frontend-wnxp.onrender.com">
+    <img src="https://img.shields.io/badge/Live%20Demo-Open%20FITMATE-242321?style=for-the-badge&logo=render&logoColor=white" alt="Open live FITMATE demo" />
+  </a>
+</p>
 
-**Live demo:** [https://fitmate-frontend-wnxp.onrender.com](https://fitmate-frontend-wnxp.onrender.com)
+<p align="center">
+  <img src="https://img.shields.io/badge/Angular-Frontend-DD0031?style=flat-square&logo=angular&logoColor=white" alt="Angular" />
+  <img src="https://img.shields.io/badge/TypeScript-Language-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Java-Spring%20Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white" alt="Spring Boot" />
+  <img src="https://img.shields.io/badge/PostgreSQL-Database-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/Maps-Leaflet-199900?style=flat-square&logo=leaflet&logoColor=white" alt="Leaflet" />
+</p>
 
-Moved to a new city for work and don't know anyone? It's Sunday, you're bored, and you feel like playing cricket. Or maybe you love badminton, but you'd rather play with people at your level than join a beginner game.
-
-That's what **FITMATE** is for.
-
-FITMATE helps you find people to play and stay active with, wherever you are. Host the activity you want, or discover one someone else has organized. From a casual evening walk to a competitive badminton session, make a plan, find your people, and get moving.
-
-> **Your city is new. Your next game doesn't have to be a solo one.**
+---
 
 ## The idea
 
-Finding people to play with shouldn't be the hardest part of playing.
+Moving to a new city can make even a simple game of cricket feel difficult to organize. Maybe you're free on a Sunday and want to play. Maybe you're into badminton but want to find players around your level.
 
-- **Just moved somewhere new?** Find nearby people who are up for a game, a run, a ride, or a walk.
-- **Bored on a random Sunday?** Create a cricket meetup and see who wants to join.
-- **Serious about your sport?** Set the expected experience level for your activity so people know whether it's beginner-friendly, intermediate, or advanced.
-- **Want to organize, not just browse?** Host an activity, choose the place and time, set the capacity, and decide whether people can join instantly or need your approval.
-- **Found something you like?** Join instantly or send a request when the host wants to review participants.
+**FITMATE helps people discover, host, and join local sports and fitness activities.**
 
-FITMATE is built around a simple idea: **anyone can host, anyone can discover, and the right people can find each other.**
+Host the activity you want, or find something happening nearby. Set the time, place, capacity, and expected experience level. Turn *"Anyone up for a game?"* into an actual plan.
 
-## What you can do
+> Your city is new. Your next game doesn't have to be a solo one.
 
-### Discover activities
-- Browse activities and search by activity or place.
-- Filter by activity type and participation status.
-- Explore activities in list or map view.
-- Find activities within a nearby radius when you share your location.
+## Explore FITMATE
+
+| Discover | Host | Join |
+| --- | --- | --- |
+| Browse activities, search by activity or place, and explore in list or map view. | Create a meetup with a location, schedule, participant limit, and experience level. | Join instantly or request approval when the organizer wants to review participants. |
+
+### Find an activity that fits
+
+- Browse activities and filter by activity type and participation status.
+- Explore activities on an interactive map.
+- Find nearby activities when you choose to share your location.
+- See the activity's time, place, capacity, and expected experience level.
 
 ### Host your own plan
+
 - Create activities such as running, walking, cycling, football, badminton, gym, yoga, and more.
 - Choose a date, time, location, and participant capacity.
-- Set an experience level to communicate who the activity is intended for.
-- Choose instant joining or approval-based requests.
-- Create either a single-location activity or a route with start and finish points.
+- Set an experience level: beginner, intermediate, or advanced.
+- Allow instant joining or require approval.
+- Create a single-location activity or plan a route with start and finish points.
 
-### Join and manage participation
+### Manage participation
+
 - Join open activities or request to join approval-based activities.
 - View activity details and participant information.
 - Leave an activity or cancel a pending request.
-- If you're the organizer, review incoming requests and approve or decline them.
+- Organizers can review, approve, or decline incoming requests.
 
 ### Plan routes
+
 - Search for places and select start and finish points.
 - Preview walking, running, and cycling routes.
 - View route distance and estimated duration.
-- Fine-tune locations on the map.
+- Adjust locations directly on the map.
 
 ## How it works
 
 1. **Sign in** or create an account.
-2. **Explore** activities around you, or create your own.
-3. **Choose your game** — check the activity, location, time, and experience level.
-4. **Join or request** to join, depending on the host's settings.
+2. **Explore** activities nearby, or host your own.
+3. **Check the details** — activity, location, time, and experience level.
+4. **Join or request** to join, depending on the organizer's settings.
 5. **Meet up and play.**
 
-Whether you're looking for a casual game or organizing a more focused session, FITMATE makes it easier to turn "Anyone up for a game?" into an actual plan.
+## Technology
 
-## Tech stack
-
-| Layer | Technology |
+| Part | Stack |
 | --- | --- |
 | Frontend | Angular, TypeScript |
-| Maps | Leaflet, OpenStreetMap |
 | Backend | Java, Spring Boot, Spring Security |
 | Database | PostgreSQL |
 | Database migrations | Flyway |
+| Maps | Leaflet, OpenStreetMap |
 | Local development | Docker Compose, Nginx |
 
 ## Run locally
 
-Requirements: Docker Desktop running its Linux engine, an internet connection for map/location services, and free ports 4200, 8080, and 5432.
+### Requirements
 
-From the repository root:
+- Docker Desktop running its Linux engine.
+- Internet access for map and location services.
+- Ports `4200`, `8080`, and `5432` available.
+
+### Start the application
+
+Run this from the repository root:
 
 ```powershell
 docker compose up --build
 ```
 
-Open [http://localhost:4200](http://localhost:4200). Docker Compose starts the Angular/Nginx frontend, Spring Boot API, and PostgreSQL database. The frontend proxies `/api` requests to the API. Stop with `Ctrl+C` or:
+Open **http://localhost:4200**.
+
+Docker Compose starts the Angular/Nginx frontend, Spring Boot API, and PostgreSQL database. The frontend proxies `/api` requests to the API.
+
+To stop the application:
 
 ```powershell
 docker compose down
 ```
 
-The database is stored in a named Docker volume. To reset all local users and activities:
+### Reset local data
+
+The database is stored in a named Docker volume. To remove the local database and start fresh:
 
 ```powershell
 docker compose down -v
 docker compose up --build
 ```
 
-**Warning:** `docker compose down -v` deletes the local database volume and its data.
+> **Warning:** `docker compose down -v` permanently deletes the local database volume and its data.
 
 ## Demo accounts
 
-- `alex@fitmate.local`
-- `sam@fitmate.local`
-- Password for both: `FitmateDemo2026!`
+| Email | Password |
+| --- | --- |
+| `alex@fitmate.local` | `FitmateDemo2026!` |
+| `sam@fitmate.local` | `FitmateDemo2026!` |
 
-You can also register an account. Suggested demo flow:
+You can also register a new account.
+
+**Suggested demo flow**
 
 1. Sign in as Sam and request to join an approval-required activity.
 2. Sign in as Alex and review the incoming request.
 3. Create a point activity by choosing one place, or a route activity by selecting start and finish locations.
 4. Explore activities in list or map view.
 
-**Security note:** This is a hackathon/MVP project, not a production-ready service. The current implementation stores passwords as plain text and compares them directly. Use only the demo credentials or throwaway local accounts; never use a real or reused password. Authentication uses server-side sessions with an HttpOnly cookie and CSRF protection; the app does not use JWT. Sessions are held in the API process, so you may need to sign in again after an API restart.
+> **Important security notice**
+>
+> FITMATE is a hackathon/MVP project and is not production-ready. The current implementation stores passwords as plain text and compares them directly. Use only the demo credentials or throwaway local accounts. Never use a real or reused password.
+>
+> Authentication uses server-side sessions with an HttpOnly cookie and CSRF protection; the app does not use JWT. Sessions are held in the API process, so you may need to sign in again after an API restart.
 
-## Location, routing, and map providers
+## Maps and external services
 
-- [Photon](https://photon.komoot.io/) provides place search suggestions and reverse geocoding. Search results are biased toward Kochi.
-- [OSRM](https://project-osrm.org/) provides route geometry and estimates for walking and cycling profiles. If routing is unavailable, the preview falls back to a straight-line distance and estimated duration; this is approximate, not a road/path route.
+- [Photon](https://photon.komoot.io/) provides place-search suggestions and reverse geocoding. Search results are currently biased toward Kochi.
+- [OSRM](https://project-osrm.org/) provides route geometry and estimates for walking and cycling profiles. If routing is unavailable, the preview falls back to straight-line distance and estimated duration; this is approximate, not a road/path route.
 - [OpenStreetMap](https://www.openstreetmap.org/) supplies map tiles. Map tiles require network access and include OpenStreetMap attribution.
 - Browser geolocation requires user permission and a supported secure browser context. Localhost is generally treated as secure.
 
@@ -123,14 +154,11 @@ These are public services; their availability, response quality, and usage limit
 
 ## Deployment
 
-The repository includes `render.yaml` for the PostgreSQL database and Spring Boot API, and `frontend/vercel.json` for the Angular static site and same-origin `/api` proxy.
+The live frontend is hosted on Render:
 
-1. In Render, choose **New → Blueprint**, connect this repository, and apply the `render.yaml` plan.
-2. Wait for the API service to finish deploying and copy its public URL.
-3. In Vercel, import the repository and set the **Root Directory** to `frontend`.
-4. Use `npm run build` as the Build Command. Confirm the output directory matches the Angular build configuration in the repository.
-5. If Render assigns a different API hostname, update the destination in `frontend/vercel.json` and redeploy.
-6. Verify registration/login, profile saving, activity creation, and joining.
+**[https://fitmate-frontend-wnxp.onrender.com](https://fitmate-frontend-wnxp.onrender.com)**
+
+The Spring Boot API is deployed separately on Render. The repository also includes `render.yaml` for the PostgreSQL database and API deployment configuration. For the current live environment, use the service settings configured in the Render dashboard.
 
 Free Render web services may sleep after inactivity, so the first request after a quiet period can take about a minute. Free Render PostgreSQL databases have plan-specific retention limits; check the current Render plan before relying on the database for persistent data.
 
@@ -143,7 +171,9 @@ npm install
 npm start
 ```
 
-The Angular development server proxies API requests to `http://localhost:8080`. Build with:
+The Angular development server proxies API requests to `http://localhost:8080`.
+
+Build the frontend with:
 
 ```powershell
 npm run build
@@ -151,11 +181,12 @@ npm run build
 
 The backend container builds with Maven. With Java and Maven installed, run `mvn package` from `backend/`.
 
-## Current scope and limitations
+## Current scope
 
 FITMATE is an evolving MVP. The current implementation focuses on activity discovery, hosting, joining, organizer approval, profiles, and location/route planning.
 
 Not yet included:
+
 - In-app chat or direct messaging.
 - Notifications and activity reminders.
 - Email verification and password reset.
@@ -163,6 +194,15 @@ Not yet included:
 - Production-grade password hashing and managed session storage.
 - Identity or skill verification for experience levels.
 
-An experience level is currently an organizer-provided expectation for an activity; it is not a verified ranking or a guarantee that participants have a particular skill level. Hosts should communicate expectations clearly.
+An experience level is currently an organizer-provided expectation for an activity. It is not a verified ranking or a guarantee that participants have a particular skill level. Hosts should communicate expectations clearly.
 
-See [ARCHITECTURE.md](ARCHITECTURE.md) for the broader system proposal. This README focuses on the product idea and the current implementation.
+## Project documentation
+
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the broader system proposal.
+
+---
+
+<p align="center">
+  <strong>FITMATE</strong><br />
+  <sub>Find your people. Play your game.</sub>
+</p>
