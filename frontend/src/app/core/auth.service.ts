@@ -1,6 +1,6 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, catchError, map, of, switchMap, tap } from 'rxjs';
+import { Observable, catchError, map, of, switchMap, tap, timeout } from 'rxjs';
 import { AuthCredentials, AuthResponse, CurrentUser, RegisterRequest } from './models';
 
 @Injectable({ providedIn: 'root' })
@@ -11,6 +11,7 @@ export class AuthService {
 
   initialize(): Observable<CurrentUser | null> {
     return this.meRequest().pipe(
+      timeout(8000),
       catchError(() => of(null)),
       tap(user => {
         this.user.set(user);
