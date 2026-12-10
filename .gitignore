@@ -1,0 +1,11 @@
+node_modules/
+frontend/dist/
+frontend/.angular/
+backend/target/
+backend/.m2/
+.env
+cookies.txt
+*.cookies
+*.log
+.idea/workspace.xml
+.idea/

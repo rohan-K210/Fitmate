@@ -1,0 +1,23 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: fitmate
+      POSTGRES_USER: fitmate
+      POSTGRES_PASSWORD: fitmate
+    ports: ["5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fitmate"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  api:
+    build: .
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/fitmate
+      DB_USER: fitmate
+      DB_PASSWORD: fitmate
+    ports: ["8080:8080"]
+    depends_on:
+      db:
+        condition: service_healthy
