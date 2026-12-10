@@ -21,6 +21,18 @@ docker compose down -v
 docker compose up --build
 ```
 
+## Deploy (Vercel + Render)
+
+The repository includes `render.yaml` for the PostgreSQL database and Spring Boot API, and `frontend/vercel.json` for the Angular static site and same-origin `/api` proxy. Push these files to GitHub before deploying.
+
+1. In Render, choose **New → Blueprint**, connect this repository, and apply the `render.yaml` plan. This creates the `fitmate-db` PostgreSQL database and `fitmate-api` web service on Free plans.
+2. Wait for `fitmate-api` to finish deploying. In the Render service page, copy its public URL, for example `https://fitmate-api.onrender.com`.
+3. In Vercel, import this repository. Set the **Root Directory** to `frontend`; use `npm run build` as the Build Command and `dist/fitmate/browser` as the Output Directory.
+4. The Vercel `/api` rewrite targets `https://fitmate-api.onrender.com`. If Render assigns a different hostname, update that destination in `frontend/vercel.json` and push the change so Vercel redeploys.
+5. Open the Vercel URL and verify signup/login, profile saving, event creation, and joining. The frontend proxies `/api` through Vercel to Render, keeping session and CSRF cookies same-origin.
+
+Free Render web services sleep after inactivity, so the first request after a quiet period can take about a minute. Free Render Postgres expires after 30 days; upgrade it before then to retain the data. The API currently uses in-memory sessions; signing in again may be necessary after an API restart.
+
 The first command deletes the database volume. On API startup, Flyway applies any migrations not yet recorded in that database, including `V3__event_location_and_route_fields.sql` for existing V1/V2 installations. V3 also seeds sample Kochi activities. No Photon, OSRM, or OpenStreetMap API key is required. Compose defaults and the values in `.env.example` are for local development only.
 
 ## Demo accounts
@@ -29,7 +41,7 @@ The first command deletes the database volume. On API startup, Flyway applies an
 - `sam@fitmate.local`
 - Password for both: `FitmateDemo2026!`
 
-You can also register an account. Passwords are hashed with BCrypt and sign-in uses server-side sessions with an HttpOnly cookie and CSRF protection; the app does not use JWT. Sessions are held in the API process, so you may need to sign in again after an API restart.
+You can also register an account. This hackathon MVP currently stores passwords as plain text and compares them directly; do not reuse a real password or treat this setup as production-ready. Sign-in uses server-side sessions with an HttpOnly cookie and CSRF protection; the app does not use JWT. Sessions are held in the API process, so you may need to sign in again after an API restart.
 
 Suggested demo: sign in as Sam, request to join an approval-required activity, then sign in as Alex to review the request. Create a point activity by choosing one place, or a route activity by selecting start and finish locations. Explore activities in list or map view.
 
@@ -41,7 +53,7 @@ Suggested demo: sign in as Sam, request to join an approval-required activity, t
 - Preview walking/running and cycling routes with distance and estimated duration. OSRM road routes are used when available; a straight-line distance and estimated duration are shown if routing fails.
 - View activity details and participants, join instantly, request approval, leave, and let organizers approve or reject requests.
 - Persist event location, route, activity type, level, and participation information in PostgreSQL. The API validates point/route coordinates and returns these fields with event data.
-- Authenticate with email/password; the responsive Angular interface includes form validation and loading, empty, and error states.
+- Authenticate with email/password; the responsive Angular interface includes form validation and loading, empty, and error states. Password handling is intentionally MVP-only and must be upgraded before real public use.
 
 ## Location, routing, and map providers
 
@@ -72,6 +84,6 @@ The Angular dev server proxies API calls to `http://localhost:8080`. Build with 
 - Photon, OSRM, and OpenStreetMap use public endpoints; FITMATE has no hosted provider proxy or service-level availability guarantee.
 - If OSRM is unavailable, the route preview is explicitly approximate: it uses a straight line, not a road/path network. The estimated duration is a simple speed-based estimate.
 - Demo accounts and sample activities are intended for local presentations. There is no email verification, password reset, event editing/cancellation, reminders, chat, or production session-store configuration.
-- Compose credentials are development defaults. Configure secure credentials, HTTPS, and production session settings before exposing a deployment publicly.
+- Compose credentials are development defaults. Passwords are currently plain text for this MVP. Do not store real user credentials or reuse passwords on a public demo.
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for the original broader system proposal; this README describes the current implementation.
