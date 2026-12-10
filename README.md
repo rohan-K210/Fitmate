@@ -30,6 +30,20 @@ Host the activity you want, or find something happening nearby. Set the time, pl
 
 > Your city is new. Your next game doesn't have to be a solo one.
 
+## Application preview
+
+<p align="center">
+  <strong>Profile setup</strong>
+  <br />
+  <img src="https://raw.githubusercontent.com/rohan-K210/Fitmate/main/ChatGPT%20Image%20Dec%2011%2C%202026%2C%2005_18_13%20AM.webp" alt="FITMATE profile setup screen" width="48%" />
+</p>
+
+<p align="center">
+  <strong>Explore dashboard</strong>
+  <br />
+  <img src="https://raw.githubusercontent.com/rohan-K210/Fitmate/main/FITMATE-Thumbnail-Single-Window-Backup.jpg" alt="FITMATE explore activities dashboard" width="100%" />
+</p>
+
 ## Explore FITMATE
 
 | Discover | Host | Join |
