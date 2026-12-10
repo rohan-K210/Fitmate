@@ -30,6 +30,18 @@ Host the activity you want, or find something happening nearby. Set the time, pl
 
 > Your city is new. Your next game doesn't have to be a solo one.
 
+## Demo video
+
+Watch the FITMATE walkthrough: **[▶ View FITMATE demo](https://github.com/rohan-K210/Fitmate/blob/main/FITMATE-Demo.mp4)**
+
+<p align="center">
+  <a href="https://github.com/rohan-K210/Fitmate/blob/main/FITMATE-Demo.mp4">
+    <img src="https://raw.githubusercontent.com/rohan-K210/Fitmate/main/FITMATE-Thumbnail-Single-Window-Backup.jpg" alt="Watch the FITMATE demo video" width="100%" />
+  </a>
+  <br />
+  <sub>Click the preview image to watch the demo.</sub>
+</p>
+
 ## Application preview
 
 <p align="center">
