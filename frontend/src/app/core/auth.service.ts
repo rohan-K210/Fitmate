@@ -10,11 +10,12 @@ export class AuthService {
   readonly initialized = signal(false);
 
   initialize(): Observable<CurrentUser | null> {
-    return this.http.get<unknown>('/api/auth/csrf', { withCredentials: true }).pipe(
-      switchMap(() => this.meRequest()),
-      catchError(() => this.meRequest()),
+    return this.meRequest().pipe(
       catchError(() => of(null)),
-      tap(user => { this.user.set(user); this.initialized.set(true); })
+      tap(user => {
+        this.user.set(user);
+        this.initialized.set(true);
+      })
     );
   }
 
