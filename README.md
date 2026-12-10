@@ -2,6 +2,8 @@
 
 **New city. New people. Same game.**
 
+**Live demo:** [https://fitmate-frontend-wnxp.onrender.com](https://fitmate-frontend-wnxp.onrender.com)
+
 Moved to a new city for work and don't know anyone? It's Sunday, you're bored, and you feel like playing cricket. Or maybe you love badminton, but you'd rather play with people at your level than join a beginner game.
 
 That's what **FITMATE** is for.
